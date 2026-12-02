@@ -10,21 +10,28 @@ Owner's GitHub: `YingyiXia` · target repo: `yingyi-music-site` (public, must be
 | Public site (`/`, `/w/[slug]`, `/about`) | Done, tested locally |
 | Studio (`/studio`, login, upload, edit, reorder, delete) | Done, tested locally |
 | Production build (`npx next build`) | Passes, guards verified |
-| Git | Initialised, **1 local commit `88185ee` on `main`, not pushed anywhere** |
+| Git | `main` includes original `88185ee` and Pages implementation `717c208`; not pushed yet |
 | GitHub repo | Created public at `github.com/YingyiXia/yingyi-music-site`; no GitHub-generated files |
 | Static Pages export | Passes; shelf/link routes generated, hidden route absent |
 | Normal production build | Passes with Studio/API/proxy retained |
 | Local Studio | Existing dev service on port 3000; authenticated list, new-work page and storage endpoint return 200 |
-| GitHub Pages publish | Pending repository creation/push and live verification |
+| GitHub Pages publish | Source saved as **GitHub Actions**; waiting for Git authentication / initial push |
 | Vercel / Blob | Optional later alternative; not used for Pages |
 
 ## Next steps (in order)
 
-1. Finish static-export browser checks and commit the Pages adaptation.
-2. Create public `YingyiXia/yingyi-music-site` without GitHub-generated files and push `main`.
-3. Settings → Pages → Source = **GitHub Actions**; wait for `.github/workflows/pages.yml` to deploy.
-4. Verify https://yingyixia.github.io/yingyi-music-site/ including actual audio and direct links.
-5. Owner adds real content locally (see workflow below).
+1. Owner completes GitHub authentication for local Git (or pushes via GitHub Desktop). Initial push failed with `fatal: unable to get password from user`; do not type/guess credentials or obtain tokens on the owner's behalf.
+2. `origin` already points to `https://github.com/YingyiXia/yingyi-music-site.git`. After authentication, push `main` (normal push, never force).
+3. Pages Source is already **GitHub Actions** (browser confirmed saved); wait for `.github/workflows/pages.yml` to deploy and fix any CI failures.
+4. Verify https://yingyixia.github.io/yingyi-music-site/ including actual audio and direct links; this has not happened yet.
+5. Update this handoff with the successful workflow/live results, commit and push that documentation update, and confirm the resulting deployment succeeds.
+
+### Resume context
+
+- Scratch export: `/Users/yingyixia/Documents/Codex/2026-12-02/users-yingyixia-documents-yingyi-site-personal-2/work/pages-scratch/out`.
+- Scratch static server listens on `http://127.0.0.1:4173/yingyi-music-site/`; helper is in the sibling `work/serve-pages.mjs`.
+- Current normal and static builds pass. Browser console had no app errors; after adding the icon, successful-route requests returned 200/206. Missing/hidden/studio routes intentionally return 404 on the static site.
+- No `.env.local` tracked; staged secret-pattern scan passed. All 10 works remain. UI/motion files and reference are unchanged.
 
 ## Current deployment / owner workflow
 
