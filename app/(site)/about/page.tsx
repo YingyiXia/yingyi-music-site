@@ -1,0 +1,28 @@
+import Link from 'next/link';
+import { getShelfWorks } from '@/lib/works';
+import { CONTACT_EMAIL, INSTAGRAM_URL } from '@/lib/site';
+
+export const metadata = { title: 'About — Yingyi' };
+
+export default async function About() {
+  const works = await getShelfWorks();
+  const genres = [...new Set(works.map((w) => w.genre))].join(', ');
+  return (
+    <section className="about">
+      <div className="photo" role="img" aria-label="Photo of Yingyi" />
+      <div className="txt">
+        <p>Yingyi writes and produces songs. Replace this paragraph with a few sentences in your own words.</p>
+        <dl className="facts">
+          <dt>role</dt><dd>songwriter &amp; producer</dd>
+          <dt>on the shelf</dt><dd>{works.length} works</dd>
+          <dt>genres</dt><dd>{genres}</dd>
+        </dl>
+        <div className="contact">
+          <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer">instagram ↗</a>
+          <a href={CONTACT_EMAIL ? `mailto:${CONTACT_EMAIL}` : '#'}>email ↗</a>
+        </div>
+        <Link className="back" href="/">← works</Link>
+      </div>
+    </section>
+  );
+}
