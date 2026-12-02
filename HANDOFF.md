@@ -10,28 +10,39 @@ Owner's GitHub: `YingyiXia` · target repo: `yingyi-music-site` (public, must be
 | Public site (`/`, `/w/[slug]`, `/about`) | Done, tested locally |
 | Studio (`/studio`, login, upload, edit, reorder, delete) | Done, tested locally |
 | Production build (`npx next build`) | Passes, guards verified |
-| Git | `main` includes original `88185ee` and Pages implementation `717c208`; not pushed yet |
+| Git | `main` pushed to `origin/main`; Pages implementation `717c208`, initial deployed head `e7ecd34` |
 | GitHub repo | Created public at `github.com/YingyiXia/yingyi-music-site`; no GitHub-generated files |
 | Static Pages export | Passes; shelf/link routes generated, hidden route absent |
 | Normal production build | Passes with Studio/API/proxy retained |
 | Local Studio | Existing dev service on port 3000; authenticated list, new-work page and storage endpoint return 200 |
-| GitHub Pages publish | Source saved as **GitHub Actions**; waiting for Git authentication / initial push |
+| GitHub Pages publish | Live at https://yingyixia.github.io/yingyi-music-site/; Actions source; first deployment succeeded |
 | Vercel / Blob | Optional later alternative; not used for Pages |
 
-## Next steps (in order)
+## Deployment result (2026-12-02)
 
-1. Owner completes GitHub authentication for local Git (or pushes via GitHub Desktop). Initial push failed with `fatal: unable to get password from user`; do not type/guess credentials or obtain tokens on the owner's behalf.
-2. `origin` already points to `https://github.com/YingyiXia/yingyi-music-site.git`. After authentication, push `main` (normal push, never force).
-3. Pages Source is already **GitHub Actions** (browser confirmed saved); wait for `.github/workflows/pages.yml` to deploy and fix any CI failures.
-4. Verify https://yingyixia.github.io/yingyi-music-site/ including actual audio and direct links; this has not happened yet.
-5. Update this handoff with the successful workflow/live results, commit and push that documentation update, and confirm the resulting deployment succeeds.
+- Repository: https://github.com/YingyiXia/yingyi-music-site (public).
+- Live site: https://yingyixia.github.io/yingyi-music-site/
+- First successful workflow: https://github.com/YingyiXia/yingyi-music-site/actions/runs/46968534977 (head `e7ecd34`, build 36 s, deploy 12 s).
+- Owner personally completed GitHub CLI device authorization. Ordinary HTTPS `git push` now works; `main` tracks `origin/main`. No password/token was printed or committed.
+- Live browser verified start/enter, shelf, manual selection, actual audio playback with advancing time, hook/full switching, and hooks queue advancing from Neon Lull to Static Bloom.
+- Live direct links `/w/neon-lull`, `/w/static-bloom` and `/w/unlisted-demo` work. About works through navigation and direct HTTP access. Missing/hidden routes return HTTP 404.
+- Live `/studio` and `/api/studio/storage` return 404. Studio remains available only in the local project.
+- All 12 homepage script/style/font/icon URLs returned 200; eight distinct demo audio files returned 206 for byte-range requests. Browser console contained no errors/warnings on successful pages.
+- `.nojekyll` returns 200; ffmpeg/Essentia WASM paths return 404, confirming studio engines were not published.
+- Final documentation update is followed by another normal push and deployment verification; see the latest Git log / Actions run for its commit.
+
+## Next steps
+
+Deployment is implemented. Owner content work is listed below. To publish future edits, use the local Studio,
+commit `data/works.json` and `public/uploads/`, push `main`, then wait for the Pages workflow.
 
 ### Resume context
 
 - Scratch export: `/Users/yingyixia/Documents/Codex/2026-12-02/users-yingyixia-documents-yingyi-site-personal-2/work/pages-scratch/out`.
-- Scratch static server listens on `http://127.0.0.1:4173/yingyi-music-site/`; helper is in the sibling `work/serve-pages.mjs`.
+- Scratch static server used `http://127.0.0.1:4173/yingyi-music-site/`; helper is in the sibling `work/serve-pages.mjs` and can be restarted when needed.
 - Current normal and static builds pass. Browser console had no app errors; after adding the icon, successful-route requests returned 200/206. Missing/hidden/studio routes intentionally return 404 on the static site.
 - No `.env.local` tracked; staged secret-pattern scan passed. All 10 works remain. UI/motion files and reference are unchanged.
+- Official GitHub CLI v2.106.0 was downloaded and SHA256-checked under the sibling `work/github-cli/`; the owner's authorization configured Git authentication. Keep that CLI location available while its Git credential helper is configured.
 
 ## Current deployment / owner workflow
 
