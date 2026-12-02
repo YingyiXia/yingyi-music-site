@@ -11,6 +11,12 @@ export async function getShelfWorks(): Promise<PublicWork[]> {
   return (await readWorks()).filter((w) => w.visibility === 'shelf').map(strip);
 }
 
+export async function getPublicWorkSlugs(): Promise<string[]> {
+  return (await readWorks())
+    .filter((work) => work.visibility === 'shelf' || work.visibility === 'link')
+    .map((work) => work.slug);
+}
+
 /** shelf + link works resolve by slug; hidden never does */
 export async function getWorkBySlug(slug: string): Promise<PublicWork | null> {
   const w = (await readWorks()).find((x) => x.slug === slug);

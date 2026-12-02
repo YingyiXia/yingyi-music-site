@@ -1,7 +1,13 @@
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import { Home } from '@/components/Home';
-import { getWorkBySlug } from '@/lib/works';
+import { getPublicWorkSlugs, getWorkBySlug } from '@/lib/works';
+
+export const dynamicParams = false;
+
+export async function generateStaticParams() {
+  return (await getPublicWorkSlugs()).map((slug) => ({ slug }));
+}
 
 type P = { params: Promise<{ slug: string }> };
 

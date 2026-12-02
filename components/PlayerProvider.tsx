@@ -13,6 +13,7 @@ import {
 } from 'react';
 import { usePathname } from 'next/navigation';
 import type { Kind, PublicWork } from '@/lib/types';
+import { assetUrl, sitePath } from '@/lib/asset';
 
 export type Mode = 'hook' | 'full';
 export type Filter = 'all' | Kind;
@@ -86,7 +87,7 @@ export function usePlayer() {
 }
 
 export function PlayerProvider({ works, children }: { works: PublicWork[]; children: ReactNode }) {
-  const pathname = usePathname();
+  const pathname = sitePath(usePathname());
   const [, bump] = useReducer((x: number) => x + 1, 0);
 
   const S = useRef<State>(null as unknown as State);
@@ -176,7 +177,7 @@ export function PlayerProvider({ works, children }: { works: PublicWork[]; child
       const el = audio.current[n];
       if (!el) return;
       if (deckWork.current[n] !== w.id) {
-        el.src = w.audioUrl;
+        el.src = assetUrl(w.audioUrl);
         deckWork.current[n] = w.id;
       }
       seekEl(el, pos);

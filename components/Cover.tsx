@@ -1,8 +1,9 @@
 import type { CoverParams } from '@/lib/types';
+import { assetUrl } from '@/lib/asset';
 
 /** Deterministic generated cover, rendered as inline SVG (100×100). */
 export function Cover({ cover, imageUrl }: { cover: CoverParams; imageUrl?: string }) {
-  if (imageUrl) return <img src={imageUrl} alt="" style={{ display: 'block', width: '100%', height: '100%', objectFit: 'cover' }} />;
+  if (imageUrl) return <img src={assetUrl(imageUrl)} alt="" style={{ display: 'block', width: '100%', height: '100%', objectFit: 'cover' }} />;
   const { bg, c1, c2, c3, circle, square, triangle } = cover;
   return (
     <svg viewBox="0 0 100 100" aria-hidden="true">

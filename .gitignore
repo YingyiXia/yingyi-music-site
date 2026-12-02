@@ -1,8 +1,10 @@
 node_modules/
 .next/
 .env*
+!.env.example
 .vercel/
 .DS_Store
 public/ffmpeg/
 public/essentia/
-public/uploads/
+out/
+*.tsbuildinfo

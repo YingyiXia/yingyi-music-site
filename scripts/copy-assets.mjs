@@ -3,6 +3,11 @@
 import { cpSync, mkdirSync, readdirSync, existsSync } from 'node:fs';
 import path from 'node:path';
 
+if (process.env.STATIC_EXPORT === '1') {
+  console.log('Static export: skipping studio engines');
+  process.exit(0);
+}
+
 const nm = path.join(process.cwd(), 'node_modules');
 const pub = path.join(process.cwd(), 'public');
 const copy = (from, to) => {
