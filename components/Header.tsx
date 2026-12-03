@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+import { TLink as Link } from './TLink';
 import { usePathname } from 'next/navigation';
 import { usePlayer, type Filter } from './PlayerProvider';
 

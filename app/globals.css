@@ -34,7 +34,18 @@ header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-betw
 .hooks[aria-pressed=true]{background:none;color:var(--ink)}
 nav a{font:400 15px var(--font-jost),system-ui,sans-serif;color:var(--muted);text-decoration:none;transition:color 160ms var(--ease)}
 nav a:hover,nav a[aria-current=page]{color:var(--ink)}
-.view{display:flex;align-items:center;overflow:auto;animation:fadein 240ms var(--ease) both}
+.view{display:flex;align-items:center;overflow:auto;animation:viewin 320ms var(--ease) both;transition:opacity 240ms var(--ease),transform 240ms var(--ease)}
+.view.out{opacity:0;transform:translateY(-6px);pointer-events:none;animation:none}
+@keyframes viewin{from{opacity:0;transform:translateY(10px)}}
+/* about: content settles in one piece after another */
+.about .photo,.about .txt>*{animation:in 480ms var(--ease) both}
+.about .photo{animation-delay:60ms}
+.about .txt>:nth-child(1){animation-delay:140ms}.about .txt>:nth-child(2){animation-delay:200ms}.about .txt>:nth-child(3){animation-delay:260ms}.about .txt>:nth-child(4){animation-delay:320ms}
+/* header links: a hairline draws under the hovered link */
+nav a,.contact a,.about a.back{position:relative;display:inline-block;padding-bottom:3px}
+nav a:after,.contact a:after,.about a.back:after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform 320ms var(--ease)}
+nav a:hover:after,nav a[aria-current=page]:after,.contact a:hover:after,.about a.back:hover:after{transform:scaleX(1)}
+::selection{background:var(--ink);color:var(--bg)}
 @keyframes fadein{from{opacity:0}}
 .home{display:flex;flex-wrap:wrap;align-items:center;gap:36px 56px;width:100%;max-width:1440px;margin:0 auto;padding-block:16px 28px}
 .shelfwrap{flex:1 1 600px;touch-action:pan-y}
@@ -131,7 +142,7 @@ h1{margin:0;font-size:clamp(36px,5vw,52px);font-weight:500;letter-spacing:-.035e
 .about a.back{font:400 15px var(--font-jost),system-ui,sans-serif;color:var(--muted);text-decoration:none}
 @media(max-width:640px){.name span{font-size:13px}.right{width:100%;justify-content:space-between}.vol{display:none}.pt{min-width:0;flex:1}.prog{order:5;flex-basis:100%}.home{gap:24px}}
 @media(max-width:640px){.stage{justify-content:flex-start}.obj{--s:min(56vw,240px)}}
-@media(prefers-reduced-motion:reduce){.obj{animation:none!important}.obj .dk,.obj .dk i,.enter i:after{animation:none!important}.obj .dk{transform:translateX(calc(var(--s) * .4))}.w,.disc,.sel .disc,.face,.spine,.fade,.wave span,.view{transition-duration:120ms!important;transition-delay:0ms!important;animation:none!important}.w:not(.sel):hover{transform:none}.intro h2,.intro .role,.intro .ledge,.enter{animation:none!important}}
+@media(prefers-reduced-motion:reduce){.about .photo,.about .txt>*{animation:none!important}.view.out{transform:none}nav a:after,.contact a:after,.about a.back:after{transition-duration:120ms!important}.obj{animation:none!important}.obj .dk,.obj .dk i,.enter i:after{animation:none!important}.obj .dk{transform:translateX(calc(var(--s) * .4))}.w,.disc,.sel .disc,.face,.spine,.fade,.wave span,.view{transition-duration:120ms!important;transition-delay:0ms!important;animation:none!important}.w:not(.sel):hover{transform:none}.intro h2,.intro .role,.intro .ledge,.enter{animation:none!important}}
 .swap{animation:swapin 320ms var(--ease) var(--sd,0ms) backwards}
 @keyframes swapin{from{opacity:0;transform:translateY(8px)}}
 .leaving .swap{opacity:0;transition:opacity 160ms var(--ease)}

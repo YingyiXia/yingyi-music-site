@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import { TLink as Link } from '@/components/TLink';
 import { getShelfWorks } from '@/lib/works';
 import { CONTACT_EMAIL, INSTAGRAM_URL } from '@/lib/site';
 
