@@ -26,7 +26,7 @@ export function WorkForm({ initial, isNew = false }: { initial: Draft; isNew?: b
     const start = Math.min(Math.round(dur * 0.3), Math.max(0, Math.floor(dur - 16)));
     return { start, end: Math.min(Math.round(dur), start + 16) };
   };
-  const setKind = (kind: Kind) => setW((o) => ({ ...o, kind, hook: kind === 'song' ? (o.hook ?? defaultHook(o.durationSec)) : undefined }));
+  const setKind = (kind: Kind) => setW((o) => ({ ...o, kind, hook: kind === 'song' ? (o.hook ?? defaultHook(o.durationSec)) : kind === 'demo' ? o.hook : undefined }));
 
   const save = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -73,7 +73,7 @@ export function WorkForm({ initial, isNew = false }: { initial: Draft; isNew?: b
       <div className="f">
         <span className="lab">kind</span>
         <div className="seg" role="group" aria-label="Kind">
-          {(['song', 'sketch', 'motif'] as Kind[]).map((k) => <button type="button" key={k} aria-pressed={w.kind === k} onClick={() => setKind(k)}>{k}</button>)}
+          {(['song', 'demo', 'motif'] as Kind[]).map((k) => <button type="button" key={k} aria-pressed={w.kind === k} onClick={() => setKind(k)}>{k}</button>)}
         </div>
       </div>
       <div className="f"><label htmlFor="g">genre</label><input id="g" type="text" value={w.genre} onChange={(e) => set('genre', e.target.value.toLowerCase())} /></div>
@@ -82,7 +82,18 @@ export function WorkForm({ initial, isNew = false }: { initial: Draft; isNew?: b
       <div className="f"><label htmlFor="y">year (optional)</label><input id="y" type="number" min={1900} max={2100} value={w.year ?? ''} onChange={(e) => set('year', e.target.value ? +e.target.value : undefined)} /></div>
       <div className="f wide"><label htmlFor="n">note (one or two lines, optional)</label><textarea id="n" maxLength={300} value={w.note ?? ''} onChange={(e) => set('note', e.target.value)} /></div>
 
-      {w.kind === 'song' && w.hook && (
+      {w.kind === 'demo' && (
+        <div className="f wide">
+          <span className="lab">hook (optional for demos)</span>
+          <div className="acts">
+            {w.hook
+              ? <button type="button" className="btn ghost" onClick={() => set('hook', undefined)}>remove hook</button>
+              : <button type="button" className="btn ghost" onClick={() => set('hook', defaultHook(w.durationSec))}>add hook</button>}
+          </div>
+        </div>
+      )}
+
+      {(w.kind === 'song' || w.kind === 'demo') && w.hook && (
         <HookEditor peaks={w.peaks} duration={w.durationSec} audioUrl={w.audioUrl} hook={w.hook} onChange={(h) => set('hook', h)} />
       )}
 

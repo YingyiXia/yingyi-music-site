@@ -20,7 +20,7 @@ export type Filter = 'all' | Kind;
 export type Intro = 'show' | 'go' | 'done';
 
 const XFADE_MS = 300;
-const isSong = (w: PublicWork) => w.kind === 'song';
+const isSong = (w: PublicWork) => w.kind === 'song' || w.kind === 'demo'; // can carry a hook
 
 /** [start, end] seconds that "playing" covers for this work in this mode */
 export function rangeOf(w: PublicWork, mode: Mode): [number, number] {

@@ -6,8 +6,8 @@ import { Cover, spineInk } from './Cover';
 import { useReducedMotion } from './useReducedMotion';
 import type { Kind } from '@/lib/types';
 
-const BASE: Record<Kind, number> = { song: 300, sketch: 220, motif: 150 };
-const BASE_MOBILE: Record<Kind, number> = { song: 84, sketch: 62, motif: 42 };
+const BASE: Record<Kind, number> = { song: 300, demo: 220, motif: 150 };
+const BASE_MOBILE: Record<Kind, number> = { song: 84, demo: 62, motif: 42 };
 
 export function Shelf({ rising }: { rising: boolean }) {
   const { shelf, visible, sel, select, step, playingRef, filter } = usePlayer();

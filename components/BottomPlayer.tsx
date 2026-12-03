@@ -24,7 +24,7 @@ export function BottomPlayer() {
     el.addEventListener('pointermove', mv);
     el.addEventListener('pointerup', () => el.removeEventListener('pointermove', mv), { once: true });
   };
-  const sub = queue ? `hooks ${queue.i + 1} / ${queue.ids.length}` : sel ? (sel.kind === 'song' ? mode : sel.kind) : '';
+  const sub = queue ? `hooks ${queue.i + 1} / ${queue.ids.length}` : sel ? (sel.hook ? mode : sel.kind) : '';
 
   return (
     <footer className="player pad">

@@ -1,7 +1,7 @@
 import 'server-only';
 import type { CoverParams, Kind, Visibility, Work } from '@/lib/types';
 
-const KINDS: Kind[] = ['song', 'sketch', 'motif'];
+const KINDS: Kind[] = ['song', 'demo', 'motif'];
 const VIS: Visibility[] = ['shelf', 'link', 'hidden'];
 const HEX = /^#[0-9a-fA-F]{6}$/;
 const num = (v: unknown, lo: number, hi: number) => (typeof v === 'number' && Number.isFinite(v) && v >= lo && v <= hi ? v : null);
@@ -40,7 +40,7 @@ export function parseWorkInput(i: any): Omit<Work, 'id' | 'slug' | 'order' | 'cr
   const note = typeof i.note === 'string' && i.note.trim() ? i.note.trim().slice(0, 300) : undefined;
   const year = i.year == null || i.year === '' ? undefined : (num(i.year, 1900, 2100) ?? bad('year'));
   let hook: Work['hook'];
-  if (i.kind === 'song' && i.hook) {
+  if ((i.kind === 'song' || i.kind === 'demo') && i.hook) {
     const s = num(i.hook.start, 0, durationSec), e = num(i.hook.end, 0, durationSec);
     if (s === null || e === null || e - s < 1) bad('hook');
     hook = { start: s as number, end: e as number };

@@ -28,11 +28,11 @@ export function Uploader() {
       setStage('upload');
       const base = file.name.replace(/\.[^.]+$/, '').replace(/[^\w-]+/g, '-').toLowerCase() || 'track';
       const audioUrl = await uploadFile(mp3, `audio/${base}.mp3`);
-      const kind = a.durationSec >= 60 ? 'song' : a.durationSec >= 15 ? 'sketch' : 'motif';
+      const kind = a.durationSec >= 60 ? 'song' : a.durationSec >= 15 ? 'demo' : 'motif';
       setDraft({
         title: file.name.replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' ').trim(),
         kind, genre: a.genre, bpm: a.bpm, key: a.key, durationSec: a.durationSec,
-        hook: kind === 'song' ? (a.hook ?? undefined) : undefined,
+        hook: kind === 'song' || kind === 'demo' ? (a.hook ?? undefined) : undefined,
         audioUrl, peaks: a.peaks, mood: a.mood, cover: generateCover(a.mood, newSeed()), visibility: 'hidden',
       });
       setStage(null);

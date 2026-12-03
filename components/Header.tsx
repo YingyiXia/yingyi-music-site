@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { usePlayer, type Filter } from './PlayerProvider';
 
-const FD: [Filter, string, number][] = [['all', 'all', 0], ['song', 'songs', 12], ['sketch', 'sketches', 9], ['motif', 'motifs', 6]];
+const FD: [Filter, string, number][] = [['all', 'all', 0], ['song', 'songs', 12], ['demo', 'demos', 9], ['motif', 'motifs', 6]];
 
 export function Header() {
   const { filter, setFilter, queue, toggleHooks } = usePlayer();

@@ -1,4 +1,4 @@
-export type Kind = 'song' | 'sketch' | 'motif';
+export type Kind = 'song' | 'demo' | 'motif';
 export type Visibility = 'shelf' | 'link' | 'hidden';
 
 export interface CoverParams {

@@ -15,7 +15,7 @@ const ROOT = { C: 0, 'C♯': 1, 'D♭': 1, D: 2, 'D♯': 3, 'E♭': 3, E: 4, F: 
 const W = [
   { title: 'Neon Lull', kind: 'song', genre: 'synthpop', bpm: 112, key: 'F♯ min', dur: 90, hook: [36, 52], note: 'Built around one synth line that refused to resolve.', year: 2025,
     cover: { seed: 3, bg: '#1C2233', c1: '#55658F', c2: '#C2A15A', c3: '#D8D2C4', circle: { cx: 38, cy: 42, r: 26 }, square: { x: 56, y: 14, s: 22, rot: 12 }, triangle: [[58, 78], [74, 50], [90, 78]] }, mood: { relaxed: 0.62, sad: 0.4, happy: 0.35, danceable: 0.55, aggressive: 0.08 } },
-  { title: 'Glass Hours', kind: 'sketch', genre: 'synthpop', bpm: 120, key: 'A min', dur: 36, note: 'A verse idea, still looking for its chorus.', year: 2025,
+  { title: 'Glass Hours', kind: 'demo', genre: 'synthpop', bpm: 120, key: 'A min', dur: 36, note: 'A verse idea, still looking for its chorus.', year: 2025,
     cover: { seed: 11, bg: '#1A222A', c1: '#7A879E', c2: '#D8D2C4', c3: '#55658F', circle: { cx: 50, cy: 50, r: 32 }, square: { x: 60, y: 60, s: 18, rot: 45 }, triangle: [[40, 30], [50, 12], [60, 30]] }, mood: { relaxed: 0.7, sad: 0.3, happy: 0.3, danceable: 0.4, aggressive: 0.05 } },
   { title: 'Static Bloom', kind: 'song', genre: 'r&b', bpm: 84, key: 'D♭ maj', dur: 96, hook: [38, 56], note: 'Slow, close-mic, mostly Rhodes and breath.', year: 2024,
     cover: { seed: 7, bg: '#2A1A1A', c1: '#A9554A', c2: '#D8D2C4', c3: '#5A2E28', circle: { cx: 66, cy: 62, r: 20 }, square: { x: 18, y: 16, s: 40, rot: -8 }, triangle: [[14, 86], [30, 58], [46, 86]] }, mood: { relaxed: 0.5, sad: 0.55, happy: 0.2, danceable: 0.45, aggressive: 0.1 } },
@@ -23,7 +23,7 @@ const W = [
     cover: { seed: 5, bg: '#24211A', c1: '#A9554A', c2: '#C2A15A', c3: '#D8D2C4', circle: { cx: 78, cy: 24, r: 12 }, square: { x: 12, y: 12, s: 16, rot: 0 }, triangle: [[10, 88], [46, 20], [82, 88]] }, mood: { relaxed: 0.2, sad: 0.2, happy: 0.4, danceable: 0.7, aggressive: 0.3 } },
   { title: 'Soft Machine', kind: 'song', genre: 'r&b', bpm: 92, key: 'E♭ maj', dur: 90, hook: [34, 50], note: 'Warm bass, drum machine, a hook in falsetto.', year: 2024,
     cover: { seed: 13, bg: '#261F18', c1: '#B07A4F', c2: '#C2A15A', c3: '#D8D2C4', circle: { cx: 34, cy: 66, r: 24 }, square: { x: 58, y: 52, s: 26, rot: -18 }, triangle: [[60, 40], [72, 18], [84, 40]] }, mood: { relaxed: 0.3, sad: 0.15, happy: 0.55, danceable: 0.75, aggressive: 0.1 } },
-  { title: 'Low Orbit', kind: 'sketch', genre: 'ambient pop', bpm: 76, key: 'C maj', dur: 40, note: 'Pads first; the drums never arrived.', year: 2023,
+  { title: 'Low Orbit', kind: 'demo', genre: 'ambient pop', bpm: 76, key: 'C maj', dur: 40, note: 'Pads first; the drums never arrived.', year: 2023,
     cover: { seed: 17, bg: '#141417', c1: '#55658F', c2: '#7A879E', c3: '#D8D2C4', circle: { cx: 50, cy: 58, r: 36 }, square: { x: 20, y: 18, s: 8, rot: 20 }, triangle: [[70, 22], [76, 12], [82, 22]] }, mood: { relaxed: 0.85, sad: 0.35, happy: 0.3, danceable: 0.15, aggressive: 0.02 } },
   { title: 'Red Room', kind: 'motif', genre: 'dark pop', bpm: 100, key: 'C min', dur: 10, note: 'A riff for something darker.', year: 2025,
     cover: { seed: 19, bg: '#1C1312', c1: '#5A2E28', c2: '#D8D2C4', c3: '#A9554A', circle: { cx: 26, cy: 28, r: 14 }, square: { x: 30, y: 30, s: 44, rot: 6 }, triangle: [[52, 88], [66, 64], [80, 88]] }, mood: { relaxed: 0.1, sad: 0.5, happy: 0.1, danceable: 0.3, aggressive: 0.6 } },

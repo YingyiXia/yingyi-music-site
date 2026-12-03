@@ -46,7 +46,7 @@ export function Panel() {
 
   if (!shown) return <div className="panel"><p className="note">No works yet.</p></div>;
   const w = shown;
-  const song = w.kind === 'song' && !!w.hook;
+  const song = (w.kind === 'song' || w.kind === 'demo') && !!w.hook;
   const idx = shelf.findIndex((x) => x.id === w.id);
   const cls = (d: number, extra = '') => ({ className: (extra + (animate.current ? ' swap' : '')).trim(), style: { ['--sd' as string]: d + 'ms' } });
   const key = w.id;
