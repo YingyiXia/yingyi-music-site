@@ -1,10 +1,10 @@
 'use client';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { Cover } from '@/components/Cover';
 import { HookEditor } from './HookEditor';
 import { generateCover, newSeed } from '@/lib/cover';
-import { saveWork, uploadFile } from '@/lib/studio/pipeline';
+import { analyse, normalise, saveWork, uploadFile } from '@/lib/studio/pipeline';
 import type { Kind, Visibility, Work } from '@/lib/types';
 
 export type Draft = Omit<Work, 'id' | 'slug' | 'order' | 'createdAt'> & { id?: string };
@@ -20,6 +20,8 @@ export function WorkForm({ initial, isNew = false }: { initial: Draft; isNew?: b
   const [w, setW] = useState<Draft>(initial);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState('');
+  const [rep, setRep] = useState('');
+  const fileIn = useRef<HTMLInputElement>(null);
   const set = <K extends keyof Draft>(k: K, v: Draft[K]) => setW((o) => ({ ...o, [k]: v }));
 
   const defaultHook = (dur: number) => {
@@ -27,6 +29,32 @@ export function WorkForm({ initial, isNew = false }: { initial: Draft; isNew?: b
     return { start, end: Math.min(Math.round(dur), start + 16) };
   };
   const setKind = (kind: Kind) => setW((o) => ({ ...o, kind, hook: kind === 'song' ? (o.hook ?? defaultHook(o.durationSec)) : kind === 'demo' ? o.hook : undefined }));
+
+  // Swap in a new mix: re-analyse and re-encode, keep title, note, cover, kind and visibility.
+  const replaceAudio = async (f: File | undefined) => {
+    if (!f) return;
+    setBusy(true);
+    setErr('');
+    try {
+      setRep('Reading and analysing…');
+      const a = await analyse(f, () => {});
+      const mp3 = await normalise(f, (p) => setRep(`Normalising and encoding… ${Math.round(p * 100)}%`));
+      setRep('Uploading…');
+      const base = f.name.replace(/\.[^.]+$/, '').replace(/[^\w-]+/g, '-').toLowerCase() || 'track';
+      const audioUrl = await uploadFile(mp3, `audio/${base}.mp3`);
+      setW((o) => ({
+        ...o,
+        audioUrl, peaks: a.peaks, durationSec: a.durationSec, bpm: a.bpm, key: a.key, mood: a.mood,
+        // old hook times belong to the old audio
+        hook: o.hook || o.kind === 'song' ? (a.hook ?? defaultHook(a.durationSec)) : undefined,
+      }));
+      setRep('Audio replaced — press save to publish it.');
+    } catch (ex) {
+      setErr((ex as Error).message || 'Could not replace the audio.');
+      setRep('');
+    }
+    setBusy(false);
+  };
 
   const save = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -66,7 +94,14 @@ export function WorkForm({ initial, isNew = false }: { initial: Draft; isNew?: b
     <form onSubmit={save}>
       <div className="f wide">
         <span className="lab">audio</span>
-        <audio controls preload="none" src={w.audioUrl} style={{ width: '100%' }} />
+        <audio key={w.audioUrl} controls preload="none" src={w.audioUrl} style={{ width: '100%' }} />
+        {!isNew && (
+          <div className="acts" style={{ marginTop: 10, alignItems: 'center', gap: 14 }}>
+            <button type="button" className="btn ghost" disabled={busy} onClick={() => fileIn.current?.click()}>replace audio</button>
+            <input ref={fileIn} type="file" accept=".wav,.mp3,.aif,.aiff,audio/*" hidden onChange={(e) => { replaceAudio(e.target.files?.[0]); e.target.value = ''; }} />
+            <small style={{ color: 'var(--muted)' }}>{rep || 'Keeps title, note, cover and visibility. Tempo, key, waveform and hook are re-detected.'}</small>
+          </div>
+        )}
       </div>
 
       <div className="f"><label htmlFor="t">title</label><input id="t" type="text" required maxLength={120} value={w.title} onChange={(e) => set('title', e.target.value)} /></div>

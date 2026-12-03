@@ -45,6 +45,11 @@ nav a:hover,nav a[aria-current=page]{color:var(--ink)}
 nav a,.contact a,.about a.back{position:relative;display:inline-block;padding-bottom:3px}
 nav a:after,.contact a:after,.about a.back:after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform 440ms var(--ease)}
 nav a:hover:after,nav a[aria-current=page]:after,.contact a:hover:after,.about a.back:hover:after{transform:scaleX(1)}
+header .fi{animation:viewin 560ms var(--ease) both}
+nav a.back,.about a.back.big{display:inline-flex;align-items:center;min-height:40px;padding:0 18px;border:1px solid var(--ink);color:var(--ink);font:400 15px var(--font-jost),system-ui,sans-serif;text-decoration:none;transition:background 240ms var(--ease),color 240ms var(--ease)}
+nav a.back:after,.about a.back.big:after{display:none}
+nav a.back:hover,.about a.back.big:hover{background:var(--ink);color:var(--bg)}
+.about a.back.big{align-self:flex-start;min-height:48px;padding:0 24px;font-size:16px}
 ::selection{background:var(--ink);color:var(--bg)}
 @keyframes fadein{from{opacity:0}}
 .home{display:flex;flex-wrap:wrap;align-items:center;gap:36px 56px;width:100%;max-width:1440px;margin:0 auto;padding-block:16px 28px}
@@ -140,7 +145,7 @@ h1{margin:0;font-size:clamp(36px,5vw,52px);font-weight:500;letter-spacing:-.035e
 .contact a{text-decoration:none}
 .contact a:hover{color:var(--soft)}
 .about a.back{font:400 15px var(--font-jost),system-ui,sans-serif;color:var(--muted);text-decoration:none}
-@media(max-width:640px){.name span{font-size:13px}.right{width:100%;justify-content:space-between}.vol{display:none}.pt{min-width:0;flex:1}.prog{order:5;flex-basis:100%}.home{gap:24px}}
+@media(max-width:640px){.player{flex-wrap:wrap;gap:10px 14px}.mini{width:36px;height:36px}.pt span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.prog{gap:10px}.name span{font-size:13px}.right{width:100%;justify-content:space-between}.vol{display:none}.pt{min-width:0;flex:1}.prog{order:5;flex-basis:100%}.home{gap:24px}}
 @media(max-width:640px){.stage{justify-content:flex-start}.obj{--s:min(56vw,240px)}}
 @media(prefers-reduced-motion:reduce){.about .photo,.about .txt>*{animation:none!important}.view.out{transform:none}nav a:after,.contact a:after,.about a.back:after{transition-duration:120ms!important}.obj{animation:none!important}.obj .dk,.obj .dk i,.enter i:after{animation:none!important}.obj .dk{transform:translateX(calc(var(--s) * .4))}.w,.disc,.sel .disc,.face,.spine,.fade,.wave span,.view{transition-duration:120ms!important;transition-delay:0ms!important;animation:none!important}.w:not(.sel):hover{transform:none}.intro h2,.intro .role,.intro .ledge,.enter{animation:none!important}}
 .swap{animation:swapin 560ms var(--ease) var(--sd,0ms) backwards}

@@ -21,7 +21,7 @@ export default async function About() {
           <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer">instagram ↗</a>
           <a href={CONTACT_EMAIL ? `mailto:${CONTACT_EMAIL}` : '#'}>email ↗</a>
         </div>
-        <Link className="back" href="/">← works</Link>
+        <Link className="back big" href="/">← back to works</Link>
       </div>
     </section>
   );
