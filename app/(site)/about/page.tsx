@@ -11,7 +11,7 @@ export default async function About() {
     <section className="about">
       <div className="photo" role="img" aria-label="Photo of Yingyi" />
       <div className="txt">
-        <p>Yingyi writes and produces songs. Replace this paragraph with a few sentences in your own words.</p>
+        <p>Writing and producing between New York, Paris and Shanghai. Studying Interactive Media and Business at NYU. Music producer.</p>
         <dl className="facts">
           <dt>role</dt><dd>songwriter &amp; producer</dd>
           <dt>on the shelf</dt><dd>{works.length} works</dd>
