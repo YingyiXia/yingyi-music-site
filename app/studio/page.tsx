@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { readWorksFresh } from '@/lib/store';
 import { WorkList } from '@/components/studio/WorkList';
+import { InboxPanel } from '@/components/studio/InboxPanel';
 
 export const dynamic = 'force-dynamic';
 
@@ -13,6 +14,7 @@ export default async function StudioHome() {
         <h2>works <span style={{ color: 'var(--muted)', fontSize: 18 }}>{works.length}</span></h2>
         <Link className="btn" href="/studio/new">upload new</Link>
       </div>
+      <InboxPanel />
       <WorkList initial={list} />
     </>
   );

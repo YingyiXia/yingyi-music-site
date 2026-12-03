@@ -55,6 +55,13 @@ Uploaded audio and covers must be committed. `.env.local` is ignored and must ne
 GitHub Pages needs no Studio password or storage credentials. Leave `STATIC_EXPORT` and `NEXT_PUBLIC_BASE_PATH`
 unset for normal local development. `.env.example` is a blank setup template.
 
+### Inbox: import bounces from Logic
+
+Export (Bounce) from Logic into `~/Music/site-inbox/` (override with `STUDIO_INBOX_DIR`). Open the local studio:
+an **inbox** panel lists the files. A file whose name matches an existing title (case and `-`/`_` ignored) replaces that
+work's audio and keeps its title, note, cover and visibility; any other name becomes a new **hidden** work. Click
+import; processed files move to `site-inbox/done/`. Nothing is public until you set a work to `shelf`, then commit and push.
+
 ### Optional later: server hosting
 
 Vercel and the existing Blob integration are optional future alternatives if a hosted Studio is wanted.
