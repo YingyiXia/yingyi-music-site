@@ -3,7 +3,7 @@ import { createContext, useCallback, useContext, useEffect, useRef, useState } f
 import { usePathname, useRouter } from 'next/navigation';
 
 const section = (p: string) => (p.startsWith('/about') ? 'about' : 'home');
-const OUT_MS = 240; // matches the fade token in the spec
+const OUT_MS = 320; // matches the fade token in the spec
 
 const Ctx = createContext<{ leaving: boolean; go: (href: string) => void }>({ leaving: false, go: () => {} });
 export const useTransition = () => useContext(Ctx);

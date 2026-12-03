@@ -34,39 +34,39 @@ header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-betw
 .hooks[aria-pressed=true]{background:none;color:var(--ink)}
 nav a{font:400 15px var(--font-jost),system-ui,sans-serif;color:var(--muted);text-decoration:none;transition:color 160ms var(--ease)}
 nav a:hover,nav a[aria-current=page]{color:var(--ink)}
-.view{display:flex;align-items:center;overflow:auto;animation:viewin 320ms var(--ease) both;transition:opacity 240ms var(--ease),transform 240ms var(--ease)}
+.view{display:flex;align-items:center;overflow:auto;animation:viewin 560ms var(--ease) both;transition:opacity 320ms var(--ease),transform 320ms var(--ease)}
 .view.out{opacity:0;transform:translateY(-6px);pointer-events:none;animation:none}
 @keyframes viewin{from{opacity:0;transform:translateY(10px)}}
 /* about: content settles in one piece after another */
-.about .photo,.about .txt>*{animation:in 480ms var(--ease) both}
-.about .photo{animation-delay:60ms}
-.about .txt>:nth-child(1){animation-delay:140ms}.about .txt>:nth-child(2){animation-delay:200ms}.about .txt>:nth-child(3){animation-delay:260ms}.about .txt>:nth-child(4){animation-delay:320ms}
+.about .photo,.about .txt>*{animation:in 760ms var(--ease) both}
+.about .photo{animation-delay:80ms}
+.about .txt>:nth-child(1){animation-delay:200ms}.about .txt>:nth-child(2){animation-delay:300ms}.about .txt>:nth-child(3){animation-delay:400ms}.about .txt>:nth-child(4){animation-delay:500ms}
 /* header links: a hairline draws under the hovered link */
 nav a,.contact a,.about a.back{position:relative;display:inline-block;padding-bottom:3px}
-nav a:after,.contact a:after,.about a.back:after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform 320ms var(--ease)}
+nav a:after,.contact a:after,.about a.back:after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform 440ms var(--ease)}
 nav a:hover:after,nav a[aria-current=page]:after,.contact a:hover:after,.about a.back:hover:after{transform:scaleX(1)}
 ::selection{background:var(--ink);color:var(--bg)}
 @keyframes fadein{from{opacity:0}}
 .home{display:flex;flex-wrap:wrap;align-items:center;gap:36px 56px;width:100%;max-width:1440px;margin:0 auto;padding-block:16px 28px}
 .shelfwrap{flex:1 1 600px;touch-action:pan-y}
 .shelf{display:flex;align-items:flex-end;gap:6px;border-bottom:1px solid var(--line2);overflow:hidden;padding-top:14px}
-.w{position:relative;flex:none;height:var(--h);width:var(--sw);margin:0;padding:0;border:0;background:none;cursor:pointer;overflow:hidden;transition:width 460ms var(--ease),margin 460ms var(--ease),transform 160ms var(--ease),opacity 320ms var(--ease)}
+.w{position:relative;flex:none;height:var(--h);width:var(--sw);margin:0;padding:0;border:0;background:none;cursor:pointer;overflow:hidden;transition:width 680ms var(--ease),margin 680ms var(--ease),transform 240ms var(--ease),opacity 480ms var(--ease)}
 .w.sel{width:calc(var(--h) * 1.42);margin:0 6px;cursor:default}
 .w.gone{width:0;margin-right:-6px;opacity:0;pointer-events:none}
 .w:not(.sel):hover,.w:not(.sel):focus-visible{transform:translateY(-8px)}
 .w:focus-visible{outline:1px solid var(--ink);outline-offset:2px}
-.spine{position:absolute;z-index:3;left:0;top:0;bottom:0;width:var(--sw);background:var(--c0);border:1px solid #262522;display:flex;flex-direction:column;align-items:center;gap:12px;padding:12px 0;transition:opacity 220ms var(--ease)}
+.spine{position:absolute;z-index:3;left:0;top:0;bottom:0;width:var(--sw);background:var(--c0);border:1px solid #262522;display:flex;flex-direction:column;align-items:center;gap:12px;padding:12px 0;transition:opacity 340ms var(--ease)}
 .spine i{width:9px;height:9px;border-radius:50%;background:var(--c1);flex:none}
 .spine b{writing-mode:vertical-rl;transform:rotate(180deg);font:400 12px var(--font-jost),system-ui,sans-serif;letter-spacing:.06em;color:var(--fg);white-space:nowrap}
 .sel .spine{opacity:0}
-.face{position:absolute;z-index:2;left:0;top:0;width:var(--h);height:var(--h);opacity:0;transition:opacity 260ms var(--ease) 40ms}
+.face{position:absolute;z-index:2;left:0;top:0;width:var(--h);height:var(--h);opacity:0;transition:opacity 400ms var(--ease) 80ms}
 .sel .face{opacity:1}
 .face svg{display:block;width:100%;height:100%}
 .sel .face{touch-action:pan-y}
-.disc{position:absolute;z-index:1;left:calc(var(--h) * .06);top:calc(var(--h) * .05);width:calc(var(--h) * .9);height:calc(var(--h) * .9);transition:transform 280ms var(--ease)}
-.sel .disc{transform:translateX(calc(var(--h) * .46));transition:transform 560ms var(--ease) 200ms}
+.disc{position:absolute;z-index:1;left:calc(var(--h) * .06);top:calc(var(--h) * .05);width:calc(var(--h) * .9);height:calc(var(--h) * .9);transition:transform 420ms var(--ease)}
+.sel .disc{transform:translateX(calc(var(--h) * .46));transition:transform 820ms var(--ease) 280ms}
 .disc i{display:block;width:100%;height:100%;border-radius:50%;background:radial-gradient(circle,#0B0B0A 0 7%,#B9B4AA 7.5% 13%,#1A1A18 13.5% 14%,transparent 14.5%),conic-gradient(from 20deg,var(--c1),#B9B4AA,var(--c2),#8F8B83,var(--c1))}
-.w.rise{animation:rise 560ms var(--ease) both;animation-delay:var(--d)}
+.w.rise{animation:rise 820ms var(--ease) both;animation-delay:var(--d)}
 @keyframes rise{from{transform:translateY(16px);opacity:0}}
 .panel{flex:1 1 340px;max-width:500px;display:flex;flex-direction:column;gap:14px}
 .top{display:flex;justify-content:space-between;font:400 14px var(--font-jost),system-ui,sans-serif;color:var(--muted)}
@@ -101,32 +101,32 @@ h1{margin:0;font-size:clamp(36px,5vw,52px);font-weight:500;letter-spacing:-.035e
 .bar b{position:absolute;left:0;top:11px;height:1px;background:var(--ink)}
 .bar:focus-visible{outline:1px solid var(--ink);outline-offset:2px}
 .vol{width:80px;accent-color:#B3AEA4}
-.intro{position:fixed;inset:0;z-index:20;background:var(--bg);display:grid;grid-template-rows:1fr auto;padding-top:calc(24px + env(safe-area-inset-top,0px));padding-bottom:calc(32px + env(safe-area-inset-bottom,0px));cursor:pointer;transition:opacity 480ms var(--ease) 120ms}
+.intro{position:fixed;inset:0;z-index:20;background:var(--bg);display:grid;grid-template-rows:1fr auto;padding-top:calc(24px + env(safe-area-inset-top,0px));padding-bottom:calc(32px + env(safe-area-inset-bottom,0px));cursor:pointer;transition:opacity 760ms var(--ease) 160ms}
 .intro.go{opacity:0;pointer-events:none}
 .stage{display:flex;flex-wrap:wrap-reverse;align-items:center;justify-content:space-between;gap:40px;align-self:center;width:100%;max-width:1440px;margin:0 auto}
-.intro .id{transition:opacity 320ms var(--ease),transform 480ms var(--ease)}
+.intro .id{transition:opacity 480ms var(--ease),transform 720ms var(--ease)}
 @property --mb{syntax:'<color>';inherits:true;initial-value:#1F232C}
 @property --m1{syntax:'<color>';inherits:true;initial-value:#7D8FA6}
 @property --m2{syntax:'<color>';inherits:true;initial-value:#C9B07A}
 @property --m3{syntax:'<color>';inherits:true;initial-value:#D8D2C4}
-.obj{--s:clamp(200px,28vw,380px);position:relative;width:calc(var(--s) * 1.5);height:var(--s);flex:none;animation:in 1000ms var(--ease) 250ms both,morandi 8s linear infinite}
+.obj{--s:clamp(200px,28vw,380px);position:relative;width:calc(var(--s) * 1.5);height:var(--s);flex:none;animation:in 1300ms var(--ease) 300ms both,morandi 8s linear infinite}
 @keyframes morandi{0%,100%{--mb:#1F232C;--m1:#7D8FA6;--m2:#C9B07A;--m3:#D8D2C4}33%{--mb:#2A201F;--m1:#B07A70;--m2:#D8D2C4;--m3:#7D8FA6}66%{--mb:#27241A;--m1:#C9B07A;--m2:#7D8FA6;--m3:#B07A70}}
 .obj .cv{position:absolute;z-index:2;left:0;top:0;width:var(--s);height:var(--s);box-shadow:0 30px 60px rgba(0,0,0,.55)}
 .obj .cv svg{display:block;width:100%;height:100%}
 .obj .dk{position:absolute;z-index:1;left:calc(var(--s) * .06);top:calc(var(--s) * .05);width:calc(var(--s) * .9);height:calc(var(--s) * .9);animation:peek 3.6s var(--ease) 1.2s infinite alternate both;transition:transform 700ms var(--ease)}
 .obj .dk i{display:block;width:100%;height:100%;border-radius:50%;animation:spin 9s linear infinite;background:radial-gradient(circle,#0B0B0A 0 7%,#B9B4AA 7.5% 13%,#1A1A18 13.5% 14%,transparent 14.5%),conic-gradient(from 20deg,var(--m1),#B9B4AA,var(--m2),#8F8B83,var(--m1))}
-.intro.go .obj{opacity:0;transform:translateX(24px);transition:opacity 400ms var(--ease) 120ms,transform 600ms var(--ease)}
+.intro.go .obj{opacity:0;transform:translateX(24px);transition:opacity 640ms var(--ease) 160ms,transform 900ms var(--ease)}
 @keyframes peek{from{transform:translateX(calc(var(--s) * .22))}to{transform:translateX(calc(var(--s) * .44))}}
 @keyframes spin{to{transform:rotate(360deg)}}
 .enter i{position:relative}
-.enter i:after{content:"";position:absolute;inset:-1px;border-radius:50%;border:1px solid var(--soft);animation:ring 2.4s var(--ease) 1.8s infinite}
+.enter i:after{content:"";position:absolute;inset:-1px;border-radius:50%;border:1px solid var(--soft);animation:ring 2.6s var(--ease) 2.3s infinite}
 @keyframes ring{0%{transform:scale(1);opacity:.6}70%,100%{transform:scale(1.6);opacity:0}}
 .intro.go .id{opacity:0;transform:translateY(-10px)}
-.intro h2{margin:0;font-size:clamp(64px,12vw,168px);font-weight:500;letter-spacing:-.05em;line-height:.9;animation:in 900ms var(--ease) both}
-.intro .role{margin:18px 0 0;font-size:clamp(17px,1.6vw,22px);color:var(--muted);animation:in 900ms var(--ease) 150ms both}
+.intro h2{margin:0;font-size:clamp(64px,12vw,168px);font-weight:500;letter-spacing:-.05em;line-height:.9;animation:in 1200ms var(--ease) both}
+.intro .role{margin:18px 0 0;font-size:clamp(17px,1.6vw,22px);color:var(--muted);animation:in 1200ms var(--ease) 220ms both}
 .intro .foot{display:flex;align-items:center;gap:20px}
-.intro .ledge{flex:1;height:1px;background:var(--line2);transform-origin:left;animation:draw 1100ms var(--ease) 300ms both}
-.enter{display:inline-flex;align-items:center;gap:12px;min-height:48px;padding:0;background:none;border:0;color:var(--ink);font:400 15px var(--font-jost),system-ui,sans-serif;cursor:pointer;animation:in 700ms var(--ease) 1100ms both}
+.intro .ledge{flex:1;height:1px;background:var(--line2);transform-origin:left;animation:draw 1500ms var(--ease) 400ms both}
+.enter{display:inline-flex;align-items:center;gap:12px;min-height:48px;padding:0;background:none;border:0;color:var(--ink);font:400 15px var(--font-jost),system-ui,sans-serif;cursor:pointer;animation:in 900ms var(--ease) 1400ms both}
 .enter i{width:40px;height:40px;border:1px solid var(--line2);border-radius:50%;display:grid;place-items:center;transition:background 160ms var(--ease),border-color 160ms var(--ease)}
 .enter:hover i,.enter:focus-visible i{background:var(--ink);border-color:var(--ink)}
 .enter:hover path,.enter:focus-visible path{fill:var(--bg)}
@@ -143,10 +143,10 @@ h1{margin:0;font-size:clamp(36px,5vw,52px);font-weight:500;letter-spacing:-.035e
 @media(max-width:640px){.name span{font-size:13px}.right{width:100%;justify-content:space-between}.vol{display:none}.pt{min-width:0;flex:1}.prog{order:5;flex-basis:100%}.home{gap:24px}}
 @media(max-width:640px){.stage{justify-content:flex-start}.obj{--s:min(56vw,240px)}}
 @media(prefers-reduced-motion:reduce){.about .photo,.about .txt>*{animation:none!important}.view.out{transform:none}nav a:after,.contact a:after,.about a.back:after{transition-duration:120ms!important}.obj{animation:none!important}.obj .dk,.obj .dk i,.enter i:after{animation:none!important}.obj .dk{transform:translateX(calc(var(--s) * .4))}.w,.disc,.sel .disc,.face,.spine,.fade,.wave span,.view{transition-duration:120ms!important;transition-delay:0ms!important;animation:none!important}.w:not(.sel):hover{transform:none}.intro h2,.intro .role,.intro .ledge,.enter{animation:none!important}}
-.swap{animation:swapin 320ms var(--ease) var(--sd,0ms) backwards}
+.swap{animation:swapin 560ms var(--ease) var(--sd,0ms) backwards}
 @keyframes swapin{from{opacity:0;transform:translateY(8px)}}
-.leaving .swap{opacity:0;transition:opacity 160ms var(--ease)}
-.wave span{animation:grow 300ms var(--ease) backwards}
+.leaving .swap{opacity:0;transition:opacity 220ms var(--ease)}
+.wave span{animation:grow 520ms var(--ease) backwards}
 @keyframes grow{from{transform:scaleY(0)}}
 .facts{display:grid;grid-template-columns:auto 1fr;gap:10px 28px;margin:0;font-size:16px}
 .facts dt{color:var(--muted)}

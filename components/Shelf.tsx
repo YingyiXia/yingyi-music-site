@@ -120,7 +120,7 @@ export function Shelf({ rising }: { rising: boolean }) {
                   '--c1': w.cover.c1,
                   '--c2': w.cover.c2,
                   '--fg': spineInk(w.cover.bg),
-                  '--d': i * 30 + 'ms',
+                  '--d': i * 45 + 'ms',
                 } as React.CSSProperties
               }
             >

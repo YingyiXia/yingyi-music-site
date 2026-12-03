@@ -20,7 +20,7 @@ function Wave({ w, mode }: { w: PublicWork; mode: 'hook' | 'full' }) {
         for (let k = Math.floor(i * per); k < Math.floor((i + 1) * per); k++) m = Math.max(m, w.peaks[k] ?? 0);
         const inR = i >= ra && i < rz;
         const cls = inR ? (i < idx ? 'p' : 'r') : i < idx ? 'r' : '';
-        return <span key={`${w.id}-${i}`} className={cls} style={{ height: 6 + m * 46, animationDelay: i * 4 + 'ms' }} />;
+        return <span key={`${w.id}-${i}`} className={cls} style={{ height: 6 + m * 46, animationDelay: i * 5 + 'ms' }} />;
       })}
     </div>
   );
@@ -40,7 +40,7 @@ export function Panel() {
       animate.current = true;
       setShown(sel);
       setLeaving(false);
-    }, 160);
+    }, 220);
     return () => clearTimeout(t);
   }, [sel, shown?.id]);
 
@@ -58,10 +58,10 @@ export function Panel() {
         <span {...cls(0)}>{String(Math.max(idx, 0) + 1).padStart(2, '0')} / {String(shelf.length).padStart(2, '0')}</span>
       </div>
       <h1 key={'h' + key} {...cls(0)}>{w.title.toLowerCase()}</h1>
-      <p key={'m' + key} {...cls(40, 'meta')}>
+      <p key={'m' + key} {...cls(90, 'meta')}>
         {[w.genre, w.bpm + ' bpm', w.key, fmt(w.durationSec)].join('  ·  ')}
       </p>
-      <p key={'n' + key} {...cls(80, 'note')}>{w.note ?? ''}</p>
+      <p key={'n' + key} {...cls(170, 'note')}>{w.note ?? ''}</p>
       <div className="ctl">
         <button className="pp" onClick={toggle} aria-label={playing ? 'Pause' : 'Play'}>
           <svg className="i1" width="16" height="16" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 2 16 9 4 16z" fill="#0B0B0A" /></svg>

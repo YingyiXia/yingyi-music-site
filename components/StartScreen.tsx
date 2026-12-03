@@ -16,7 +16,7 @@ export function StartScreen() {
   const enter = () => {
     if (intro !== 'show') return;
     setIntro('go');
-    setTimeout(() => setIntro('done'), 1000);
+    setTimeout(() => setIntro('done'), 1400);
   };
 
   useEffect(() => {
