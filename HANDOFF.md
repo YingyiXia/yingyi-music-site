@@ -1,5 +1,9 @@
 # Handoff — where things stand
 
+2026-12-16 — The Mac LogicBounces agent checks same-named Logic project folders and their Bounces subfolders roughly every minute. New MP3/WAV exports are staged privately. Opening the signed-in local Studio index triggers browser analysis and hidden draft creation. Linked projects offer versions without changing the current mix. Compare inode, size and modification time only, since reading audio can change its access time.
+
+2026-12-16 — Logic Bounces stages matched WAV copies in ~/Music/site-inbox/.logic with per-version JSON. Local /studio polls /api/studio/versions every 10 seconds. Group by full project folder name and remember the last applied work ID. Sort batches by source modification time because directory iteration can reverse v1 and v2. Adoption encodes MP3 locally. Pages still requires explicit publishing. Keep previous local uploads for recovery.
+
 Project folder: `/Users/yingyixia/Documents/yingyi-site-personal-music-web`
 Owner's GitHub: `YingyiXia` · target repo: `yingyi-music-site` (public, must be public: Essentia.js is AGPL-3.0)
 

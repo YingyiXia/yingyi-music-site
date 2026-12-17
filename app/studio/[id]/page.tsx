@@ -6,12 +6,13 @@ export const dynamic = 'force-dynamic';
 
 export default async function EditWork({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const w = (await readWorksFresh()).find((x) => x.id === id);
+  const works = await readWorksFresh();
+  const w = works.find((x) => x.id === id);
   if (!w) notFound();
   return (
     <>
       <h2>{w.title.toLowerCase()}</h2>
-      <WorkForm initial={w} />
+      <WorkForm initial={w} tracks={works.map(({id,title})=>({id,title}))} />
     </>
   );
 }

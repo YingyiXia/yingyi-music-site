@@ -1,9 +1,12 @@
 import { NextResponse } from 'next/server';
 import { nanoid } from 'nanoid';
 import { denyUnlessAuthed } from '@/lib/studio/guard';
-import { readWorksFresh, removeFile, writeWorks } from '@/lib/store';
+import { readWorksFresh, removeFile, writeWorks, usesBlob } from '@/lib/store';
 import { Invalid, parseWorkInput, uniqueSlug } from '@/lib/studio/validate';
 import type { Work } from '@/lib/types';
+import { mkdir, writeFile } from 'node:fs/promises';
+import os from 'node:os';
+import path from 'node:path';
 
 export async function GET() {
   return (await denyUnlessAuthed()) ?? NextResponse.json(await readWorksFresh());
@@ -22,9 +25,15 @@ export async function POST(req: Request) {
       const existing = typeof body.work?.id === 'string' ? works.find((w) => w.id === body.work.id) : undefined;
       let saved: Work;
       if (existing) {
+        if (!usesBlob && existing.audioUrl !== input.audioUrl) {
+          const folder = path.join(os.homedir(),'Music/site-inbox/.history');
+          await mkdir(folder,{recursive:true});
+          const {id,audioUrl,peaks,durationSec,bpm,key,mood,hook} = existing;
+          await writeFile(path.join(folder,id+'-'+Date.now()+'.json'),JSON.stringify({audioUrl,peaks,durationSec,bpm,key,mood,hook}));
+        }
         // slug stays put so links already sent keep working
         saved = { ...existing, ...input, mood: Object.keys(input.mood).length ? input.mood : existing.mood };
-        if (existing.audioUrl !== saved.audioUrl) await removeFile(existing.audioUrl);
+        if (usesBlob && existing.audioUrl !== saved.audioUrl) await removeFile(existing.audioUrl);
         if (existing.coverImageUrl && existing.coverImageUrl !== saved.coverImageUrl) await removeFile(existing.coverImageUrl);
         works[works.indexOf(existing)] = saved;
       } else {

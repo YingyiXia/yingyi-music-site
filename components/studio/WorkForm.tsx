@@ -1,5 +1,6 @@
 'use client';
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { aliases } from './LogicVersions';
 import { useRouter } from 'next/navigation';
 import { Cover } from '@/components/Cover';
 import { HookEditor } from './HookEditor';
@@ -15,7 +16,31 @@ const VIS: [Visibility, string][] = [
   ['hidden', 'hidden — nobody can open it'],
 ];
 
-export function WorkForm({ initial, isNew = false }: { initial: Draft; isNew?: boolean }) {
+type Mix = {id:string; name:string; time:number; project?:string; applied?:number; workId?:string; saved?:Pick<Work,'audioUrl'|'durationSec'|'peaks'|'mood'|'key'|'bpm'|'hook'>};
+export function WorkForm({ initial, isNew = false, tracks }: { initial: Draft; isNew?: boolean; tracks?:Pick<Work,'id'|'title'>[] }) {
+  const [mixes,setMixes]=useState<Mix[]>([]);
+  const [preview,setPreview]=useState('');
+  const [pending,setPending]=useState('');
+  const mix=mixes.find(item=>item.id===preview);
+  const src=mix?.saved?.audioUrl ?? (mix?'/api/studio/versions?file='+mix.id:'');
+  useEffect(()=>{
+    if(!initial.id || !tracks) return;
+    const norm=(value:string)=>value.toLowerCase().replace(/[-_ ]/g,'');
+    async function refresh(){
+      const response=await fetch('/api/studio/versions?work='+encodeURIComponent(initial.id!));
+      if(!response.ok) return;
+      const rows:Mix[]=await response.json();
+      setMixes(rows.filter(row=>{
+        if(!row.project) return row.saved?.audioUrl!==initial.audioUrl;
+        const link=rows.filter(item=>item.project===row.project && item.applied).sort((left,right)=>right.applied!-left.applied!)[0];
+        const matches=tracks?.filter(item=>[norm(row.project!),norm(row.project!.replace(/^newyork\d+-/i,''))].includes(norm(item.title)));
+        return (link?.workId??aliases[row.project]??(matches?.length===1?matches[0].id:null))===initial.id;
+      }));
+    }
+    refresh();
+    const timer=setInterval(refresh,10000);
+    return ()=>clearInterval(timer);
+  },[initial.id,initial.audioUrl,tracks]);
   const router = useRouter();
   const [w, setW] = useState<Draft>(initial);
   const [busy, setBusy] = useState(false);
@@ -31,7 +56,7 @@ export function WorkForm({ initial, isNew = false }: { initial: Draft; isNew?: b
   const setKind = (kind: Kind) => setW((o) => ({ ...o, kind, hook: kind === 'song' ? (o.hook ?? defaultHook(o.durationSec)) : kind === 'demo' ? o.hook : undefined }));
 
   // Swap in a new mix: re-analyse and re-encode, keep title, note, cover, kind and visibility.
-  const replaceAudio = async (f: File | undefined) => {
+  const replaceAudio = async (f: File | undefined, version='') => {
     if (!f) return;
     setBusy(true);
     setErr('');
@@ -48,7 +73,9 @@ export function WorkForm({ initial, isNew = false }: { initial: Draft; isNew?: b
         // old hook times belong to the old audio
         hook: o.hook || o.kind === 'song' ? (a.hook ?? defaultHook(a.durationSec)) : undefined,
       }));
-      setRep('Audio replaced — press save to publish it.');
+      setPending(version);
+      setPreview('');
+      setRep('Ready to save in Studio.');
     } catch (ex) {
       setErr((ex as Error).message || 'Could not replace the audio.');
       setRep('');
@@ -62,6 +89,10 @@ export function WorkForm({ initial, isNew = false }: { initial: Draft; isNew?: b
     setErr('');
     try {
       await saveWork(w);
+      if(pending) {
+        const response=await fetch('/api/studio/versions',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:pending,workId:w.id})});
+        if(!response.ok) throw Error('Saved audio, but could not link the Logic project.');
+      }
       router.push('/studio');
       router.refresh();
     } catch (ex) {
@@ -93,8 +124,26 @@ export function WorkForm({ initial, isNew = false }: { initial: Draft; isNew?: b
   return (
     <form onSubmit={save}>
       <div className="f wide">
-        <span className="lab">audio</span>
-        <audio key={w.audioUrl} controls preload="none" src={w.audioUrl} style={{ width: '100%' }} />
+        {!isNew && <label className="lab">Audio versions
+          <select aria-label="Audio versions" disabled={busy} value={preview} style={{display:'block',width:'100%',marginTop:8,padding:12,color:'var(--ink)',background:'transparent',border:'1px solid var(--line2)'}} onChange={event=>setPreview(event.target.value)}>
+            <option value="">{w.audioUrl===initial.audioUrl?'Current Studio audio':'Unsaved mix'}</option>
+            {mixes.map(item=><option key={item.id} value={item.id}>{item.name} · {new Date(item.time).toLocaleString()}</option>)}
+          </select>
+        </label>}
+        <audio key={src||w.audioUrl} controls preload="metadata" src={src||w.audioUrl} style={{ width: '100%' }} />
+        {mix && <button type="button" className="btn" disabled={busy} onClick={async()=>{
+          if(mix.saved){
+            setW(old=>({...old,...mix.saved,hook:mix.saved?.hook}));
+            setPending('');setPreview('');setRep('Ready to save in Studio.');
+            return;
+          }
+          setBusy(true);
+          try {
+            const response=await fetch(src);
+            if(!response.ok) throw Error('Audio unavailable');
+            await replaceAudio(new File([await response.blob()],mix.name),mix.project?mix.id:'');
+          } catch(error){setErr((error as Error).message);setBusy(false)}
+        }}>Use this version</button>}
         {!isNew && (
           <div className="acts" style={{ marginTop: 10, alignItems: 'center', gap: 14 }}>
             <button type="button" className="btn ghost" disabled={busy} onClick={() => fileIn.current?.click()}>replace audio</button>
