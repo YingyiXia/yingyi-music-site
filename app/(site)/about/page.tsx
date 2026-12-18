@@ -1,5 +1,6 @@
 import { TLink as Link } from '@/components/TLink';
 import { getShelfWorks } from '@/lib/works';
+import { assetUrl } from '@/lib/asset';
 import { CONTACT_EMAIL, INSTAGRAM_URL } from '@/lib/site';
 
 export const metadata = { title: 'About — Yingyi' };
@@ -9,7 +10,7 @@ export default async function About() {
   const genres = [...new Set(works.map((w) => w.genre))].join(', ');
   return (
     <section className="about">
-      <div className="photo" role="img" aria-label="Photo of Yingyi" />
+      <div className="photo"><img src={assetUrl('/panda.jpg')} alt="Yingyi in a panda mask" /></div>
       <div className="txt">
         <p>Writing and producing between New York, Paris and Shanghai. Studying Interactive Media and Business at NYU. Open to collaboration.</p>
         <dl className="facts">

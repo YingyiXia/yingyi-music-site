@@ -138,7 +138,8 @@ h1{margin:0;font-size:clamp(36px,5vw,52px);font-weight:500;letter-spacing:-.035e
 @keyframes in{from{opacity:0;transform:translateY(10px)}}
 @keyframes draw{from{transform:scaleX(0)}}
 .about{width:100%;max-width:1440px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:40px 72px;padding-block:24px 40px}
-.photo{flex:0 1 380px;aspect-ratio:4/5;background:#1A1A18}
+.photo{flex:0 1 380px;aspect-ratio:4/5;background:#1A1A18;overflow:hidden}
+.photo img{display:block;width:100%;height:100%;object-fit:cover}
 .about .txt{flex:1 1 380px;align-self:center;display:flex;flex-direction:column;justify-content:center;gap:32px}
 .about p{margin:0;font-size:clamp(22px,2.6vw,32px);line-height:1.3;letter-spacing:-.015em;max-width:620px}
 .contact{display:flex;flex-direction:row;flex-wrap:wrap;gap:12px 40px;border-top:1px solid var(--line);padding-top:24px;font-size:18px}
